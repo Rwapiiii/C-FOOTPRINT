@@ -51,6 +51,42 @@ void catatPerjalanan() {
     printf("=> Data tersimpan! Emisi hari ini: %.3f kg CO2\n", total_emisi);
 }
 
+// 3. Fungsi untuk mengakses database (file .txt)(Naufal)
+void lihatRiwayat() {
+    FILE *file = fopen("riwayat_karbon.txt", "r");
+    if (file == NULL) {
+        printf("\nBelum ada riwayat.\n");
+        return;
+    }
+
+    // 3.1 MALLOC & POINTER: Alokasi memori dinamis untuk buffer teks (Array of char)
+    char *baris = (char *)malloc(150 * sizeof(char));
+    if (baris == NULL) {
+        printf("Memori tidak cukup!\n");
+        fclose(file);
+        return;
+    }
+
+    printf("\nMenyiapkan Data");
+    // 3.2 FOR LOOP: Animasi loading sederhana
+    for (int i = 0; i < 3; i++) {
+        printf(".");
+    }
+    
+    printf("\n\n========= RIWAYAT EMISI =========\n");
+    
+    // 3.3 WHILE LOOP: Membaca file sampai akhir
+    while (fgets(baris, 150, file) != NULL) {
+        printf("%s", baris);
+    }
+    
+    printf("=================================\n");
+
+    // FREE() agar memori laptop tidak bocor
+    free(baris); 
+    fclose(file);
+}
+
 
 // 4. Fungsi Utama untuk menjalankan program (komputer akan memulai menjalankan program dari sini.) (Hana)
 int main() {
